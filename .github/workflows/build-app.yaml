@@ -39,7 +39,6 @@ jobs:
           ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
         run: |
           ls
-          echo $ZIP_PASSWORD | sed 's/./& /g'
           unzip -P "$ZIP_PASSWORD" ./compendium_archive.zip -d src/data
    
       - name: Set up JDK 17
